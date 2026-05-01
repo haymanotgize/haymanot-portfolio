@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haymanot Gize Tsegaw — Filmmaker & Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111018;
+    --parchment: #F4F0E8;
+    --gold: #C9702E;
+    --gold-light: #E8A060;
+    --slate: #3A3850;
+    --mist: #8A8899;
+    --film: #1A1A2E;
+    --cream: #FAF8F4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--ink);
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+
+  /* ─── FILM GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(17,16,24,0.95), transparent);
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(17,16,24,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,112,46,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--parchment);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--parchment); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,112,46,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(58,56,80,0.4) 0%, transparent 60%),
+      linear-gradient(165deg, #0D0D18 0%, #1A1A2E 40%, #111018 100%);
+  }
+
+  /* Animated film strip top */
+  .film-strip {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    display: flex;
+    overflow: hidden;
+    opacity: 0.35;
+  }
+  .film-frame {
+    flex-shrink: 0;
+    width: 48px; height: 60px;
+    border-right: 2px solid rgba(201,112,46,0.5);
+    position: relative;
+  }
+  .film-frame::before, .film-frame::after {
+    content: '';
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    width: 12px; height: 10px;
+    background: rgba(201,112,46,0.3);
+    border-radius: 2px;
+  }
+  .film-frame::before { top: 6px; }
+  .film-frame::after { bottom: 6px; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 5rem 8rem;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    color: var(--mist);
+    margin-bottom: 3rem;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(244,240,232,0.3);
+    color: var(--parchment);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Vertical text */
+  .hero-vertical {
+    position: absolute;
+    right: 3rem;
+    bottom: 8rem;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+    writing-mode: vertical-rl;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .hero-vertical::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: var(--gold);
+    margin: 1rem auto 0;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .scroll-hint span {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .scroll-dot {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.8s ease infinite;
+  }
+
+  /* ─── SECTION GLOBALS ─── */
+  section { padding: 7rem 5rem; }
+  .section-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 3.5rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--film); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(244,240,232,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .about-text p strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .stat-box {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-top: 0.3rem;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: linear-gradient(135deg, rgba(201,112,46,0.12), rgba(58,56,80,0.3));
+    border: 1px solid rgba(201,112,46,0.2);
+    padding: 3rem 2.5rem;
+    position: relative;
+  }
+  .about-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: rgba(201,112,46,0.15);
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--parchment);
+  }
+  .about-quote-attr {
+    margin-top: 1.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+  }
+  .skill-tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(201,112,46,0.35);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.7);
+    transition: all 0.25s;
+  }
+  .skill-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,112,46,0.07);
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--ink); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .project-card {
+    position: relative;
+    background: var(--film);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    cursor: pointer;
+  }
+  .project-card:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 21/9;
+  }
+  .project-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .project-card:hover .project-bg { transform: scale(1.04); }
+
+  /* Project background patterns (cinematic) */
+  .project-card:nth-child(1) .project-bg {
+    background: linear-gradient(135deg, #1a0a00, #3D1505, #1A1A2E);
+  }
+  .project-card:nth-child(2) .project-bg {
+    background: linear-gradient(135deg, #0a1a0a, #0E3A1A, #1A1A2E);
+  }
+  .project-card:nth-child(3) .project-bg {
+    background: linear-gradient(135deg, #0a0a1a, #1A0E3A, #111018);
+  }
+  .project-card:nth-child(4) .project-bg {
+    background: linear-gradient(135deg, #1a0f00, #2E1A0A, #1A1A2E);
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,8,20,0.95) 0%, rgba(10,8,20,0.3) 50%, transparent 80%);
+  }
+  .project-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2.5rem;
+    transform: translateY(0);
+    transition: transform 0.4s ease;
+  }
+  .project-num {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .project-card:first-child .project-title { font-size: 2.5rem; }
+  .project-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--mist);
+    text-transform: uppercase;
+  }
+  .project-desc {
+    font-size: 0.82rem;
+    color: rgba(244,240,232,0.65);
+    line-height: 1.7;
+    margin-top: 0.8rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .project-card:hover .project-desc { max-height: 120px; }
+
+  /* Decorative elements on project cards */
+  .project-deco {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    width: 50px; height: 50px;
+    border: 1px solid rgba(201,112,46,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(201,112,46,0.5);
+  }
+
+  /* ─── EXPERIENCE TIMELINE ─── */
+  #experience { background: var(--film); }
+  .timeline {
+    position: relative;
+    max-width: 800px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,112,46,0.1));
+  }
+  .timeline-item {
+    padding: 0 0 4rem 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  .timeline-date {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-org {
+    font-size: 0.75rem;
+    color: var(--mist);
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: rgba(244,240,232,0.65);
+    line-height: 1.8;
+  }
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .tl-tag {
+    padding: 0.25rem 0.7rem;
+    background: rgba(201,112,46,0.1);
+    border: 1px solid rgba(201,112,46,0.2);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  /* ─── TRAINING ─── */
+  #training { background: var(--ink); }
+  .training-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .training-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(244,240,232,0.08);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .training-card:hover {
+    border-color: rgba(201,112,46,0.4);
+    transform: translateY(-4px);
+  }
+  .training-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .training-year {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .training-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .training-institution {
+    font-size: 0.72rem;
+    color: var(--mist);
+    margin-bottom: 1rem;
+  }
+  .training-detail {
+    font-size: 0.82rem;
+    color: rgba(244,240,232,0.6);
+    line-height: 1.7;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--film);
+    text-align: center;
+    padding: 8rem 5rem;
+  }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--gold-light); }
+  .contact-sub {
+    font-size: 0.88rem;
+    color: var(--mist);
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: rgba(244,240,232,0.7);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .contact-link:hover { color: var(--gold); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,112,46,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-link:hover .contact-link-icon {
+    border-color: var(--gold);
+    background: rgba(201,112,46,0.1);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a0a12;
+    padding: 2rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,112,46,0.15);
+  }
+  footer p {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: rgba(138,136,153,0.6);
+    text-transform: uppercase;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: rgba(244,240,232,0.4);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Golden frame divider */
+  .golden-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0 0 4rem;
+  }
+  .golden-divider::before, .golden-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,112,46,0.5));
+  }
+  .golden-divider::after {
+    background: linear-gradient(to left, transparent, rgba(201,112,46,0.5));
+  }
+  .golden-divider-icon {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">HG<span>T</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#training">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="film-strip" id="filmStrip"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Ethiopian Filmmaker · Director · Producer</p>
+    <h1 class="hero-name">
+      Haymanot<br>
+      <em>Gize Tsegaw</em>
+    </h1>
+    <p class="hero-tagline">10+ years crafting stories that move Ethiopia — from primetime drama to national television.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Let's Collaborate</a>
+    </div>
+  </div>
+
+  <div class="hero-vertical">Addis Ababa, Ethiopia</div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">A director who lives<br>for the <em>story</em></h2>
+      <p>I am a filmmaker, director, producer, and voice artist with over a decade of professional experience in Ethiopian television. From the studios of <strong>Kana TV</strong> — Ethiopia's most-watched entertainment channel — I have shaped some of the country's most memorable dramas, reality shows, and promotional content.</p>
+      <p>My work spans the full production pipeline: I write, cast, coach actors, oversee editing, direct on location, and guide post-production. I don't just direct scenes — I build worlds that Ethiopian audiences recognize and return to.</p>
+      <p>In 2025, I stepped into TV hosting, adding on-screen presence to my repertoire. I am now seeking international collaborations and short-form video projects that can carry Ethiopian storytelling further.</p>
+
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years in Television</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Major Series Directed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Cities — Amromputer</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Roles: Director · Actor · Host</div>
+        </div>
+      </div>
+
+      <div class="skills-tags" style="margin-top:2.5rem">
+        <span class="skill-tag">TV Drama Directing</span>
+        <span class="skill-tag">Voice Dubbing</span>
+        <span class="skill-tag">Script Writing</span>
+        <span class="skill-tag">Actor Coaching</span>
+        <span class="skill-tag">Reality TV</span>
+        <span class="skill-tag">TV Hosting</span>
+        <span class="skill-tag">Short Film</span>
+        <span class="skill-tag">Post-Production</span>
+        <span class="skill-tag">Casting</span>
+        <span class="skill-tag">Content Creation</span>
+        <span class="skill-tag">Adobe Premiere</span>
+        <span class="skill-tag">Documentary</span>
+      </div>
+    </div>
+
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-card">
+        <p class="about-quote">"Every scene I direct carries the weight of a story someone needs to see — that responsibility is what drives me."</p>
+        <p class="about-quote-attr">— Haymanot Gize Tsegaw</p>
+      </div>
+
+      <div style="margin-top:2rem; padding:2rem; border:1px solid rgba(244,240,232,0.08); background:rgba(255,255,255,0.02)">
+        <p style="font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem">Languages & Tools</p>
+        <div style="display:flex;flex-direction:column;gap:0.8rem">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.75rem;color:var(--mist)">Amharic</span>
+            <div style="display:flex;gap:3px">
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.75rem;color:var(--mist)">English (C2)</span>
+            <div style="display:flex;gap:3px">
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:rgba(201,112,46,0.25)"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.75rem;color:var(--mist)">Adobe Premiere</span>
+            <div style="display:flex;gap:3px">
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:rgba(201,112,46,0.25)"></div>
+              <div style="width:12px;height:4px;background:rgba(201,112,46,0.25)"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:0.75rem;color:var(--mist)">Adobe Audition</span>
+            <div style="display:flex;gap:3px">
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:var(--gold)"></div>
+              <div style="width:12px;height:4px;background:rgba(201,112,46,0.25)"></div>
+              <div style="width:12px;height:4px;background:rgba(201,112,46,0.25)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">Selected Works</div>
+  <h2 class="section-title reveal">Signature <em>Projects</em></h2>
+  <div class="golden-divider"><div class="golden-divider-icon"></div></div>
+
+  <div class="projects-grid">
+    <!-- WERS -->
+    <div class="project-card reveal">
+      <div class="project-bg"></div>
+      <div class="project-overlay"></div>
+      <div class="project-deco">ዉ</div>
+      <div class="project-info">
+        <p class="project-num">Project 01 · Kana Television</p>
+        <h3 class="project-title">WERS — ዉርስ</h3>
+        <p class="project-type">TV Drama Series · Director · 6 Episodes</p>
+        <p class="project-desc">A primetime drama exploring the complexities of family inheritance in contemporary Ethiopia. Directed the full 6-episode season on Kana TV, handling casting, actor coaching, location, and post-production supervision.</p>
+      </div>
+    </div>
+    <!-- YEGNA -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-bg"></div>
+      <div class="project-overlay"></div>
+      <div class="project-deco">የ</div>
+      <div class="project-info">
+        <p class="project-num">Project 02 · Kana Television</p>
+        <h3 class="project-title">YEGNA — የኛ</h3>
+        <p class="project-type">Youth Drama Series · Director · Season 2</p>
+        <p class="project-desc">An internationally recognized socially-driven drama following high-school girls who form a band. Through music, each character finds friendship, courage, and her own voice. Directed Season 2 episodes on Kana TV.</p>
+      </div>
+    </div>
+    <!-- AMROMPUTER -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-bg"></div>
+      <div class="project-overlay"></div>
+      <div class="project-deco">አ</div>
+      <div class="project-info">
+        <p class="project-num">Project 03 · Kana Television</p>
+        <h3 class="project-title">AMROMPUTER</h3>
+        <p class="project-type">National Reality Game Show · Director & Producer · 2 Years</p>
+        <p class="project-desc">A national memory-skills reality show broadcast across 7 Ethiopian cities — Addis Ababa, Dire Dawa, Hawassa, Arba Minch, Bahir Dar, Awash, and Harar. Garnered 23K+ YouTube views per episode.</p>
+      </div>
+    </div>
+    <!-- VOICE DUBBING -->
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-bg"></div>
+      <div class="project-overlay"></div>
+      <div class="project-deco">▶</div>
+      <div class="project-info">
+        <p class="project-num">Project 04 · Voice Direction</p>
+        <h3 class="project-title">International Dubbing</h3>
+        <p class="project-type">Voice Director & Lead Actress · Full Series</p>
+        <p class="project-desc">Directed voice dubbing for multiple international drama series on Kana TV including ስውር ስፌት and የንስር አይን (as Director), and portrayed leading actress Morina in የውበት እስረኞች.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career Path</div>
+  <h2 class="section-title reveal">Professional <em>Experience</em></h2>
+  <div class="golden-divider"><div class="golden-divider-icon"></div></div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">2025 — Present</p>
+      <h3 class="timeline-role">TV Host</h3>
+      <p class="timeline-org">Ethiopian Television · Addis Ababa</p>
+      <p class="timeline-desc">Expanded into on-screen presenting and television hosting, bringing storytelling skills and screen presence developed over a decade of directing into a new broadcast format.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">TV Hosting</span>
+        <span class="tl-tag">On-camera</span>
+        <span class="tl-tag">Broadcasting</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Nov 2015 — Jan 2025</p>
+      <h3 class="timeline-role">Director & Voice Dubbing Director</h3>
+      <p class="timeline-org">Kana Television / Be Media PLC · Addis Ababa (10 Years)</p>
+      <p class="timeline-desc">Led original content creation and voice dubbing across Ethiopia's most-watched television channel. Oversaw the full lifecycle of drama series, reality shows, and advertisements — from script to screen. Built and managed large multi-disciplinary production crews.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Drama Directing</span>
+        <span class="tl-tag">Voice Direction</span>
+        <span class="tl-tag">Content Creation</span>
+        <span class="tl-tag">Reality TV</span>
+        <span class="tl-tag">Post-Production</span>
+        <span class="tl-tag">Actor Coaching</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Mar 2015 — Jul 2015</p>
+      <h3 class="timeline-role">Art Department — TFD Writing, Directing & Acting</h3>
+      <p class="timeline-org">Cultural & Communication Biro, Addis Ketema Sub-City</p>
+      <p class="timeline-desc">Wrote, directed, and performed in Theatre for Development productions for community outreach programs; supported the department's communication and cultural engagement initiatives.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Theatre</span>
+        <span class="tl-tag">Community Outreach</span>
+        <span class="tl-tag">TFD</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-date">Sep 2014 — Mar 2015</p>
+      <h3 class="timeline-role">Radio Host & Story Producer</h3>
+      <p class="timeline-org">Sheger 102.1 Nationwide Radio · Addis Ababa</p>
+      <p class="timeline-desc">Selected and vetted stories for broadcast, narrated on air, and developed hands-on studio production and live radio experience immediately after graduation.</p>
+      <div class="timeline-tags">
+        <span class="tl-tag">Radio Broadcasting</span>
+        <span class="tl-tag">Narration</span>
+        <span class="tl-tag">Studio Production</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING & EDUCATION -->
+<section id="training">
+  <div class="section-label reveal">Formation</div>
+  <h2 class="section-title reveal">Education &amp; <em>Training</em></h2>
+  <div class="golden-divider"><div class="golden-divider-icon"></div></div>
+
+  <div class="training-grid">
+    <div class="training-card reveal">
+      <p class="training-year">May 2018 · Dubai, UAE</p>
+      <h3 class="training-title">Summer Production Training Workshop</h3>
+      <p class="training-institution">USC School of Cinematic Arts</p>
+      <p class="training-detail">An intensive international workshop at one of the world's top film schools, covering Directing, Editing, Acting, Script Writing, and Short Film Production.</p>
+    </div>
+
+    <div class="training-card reveal reveal-delay-1">
+      <p class="training-year">2010 – 2014 · Addis Ababa</p>
+      <h3 class="training-title">Bachelor of Arts — Theatrical Arts</h3>
+      <p class="training-institution">Addis Ababa University</p>
+      <p class="training-detail">Comprehensive training in Drama, Improvisation, Theatre Acting, Theatre Directing, Theatre Production, Vocal Performance, World Theatre History, Musical Theatre, and Documentary Directing.</p>
+    </div>
+
+    <div class="training-card reveal reveal-delay-2" style="grid-column: 1 / -1">
+      <p class="training-year">Ongoing Professional Development</p>
+      <h3 class="training-title">10 Years at Kana Television</h3>
+      <p class="training-institution">Be Media PLC · Ethiopia's #1 Entertainment Broadcaster</p>
+      <p class="training-detail">A decade of hands-on production at scale — directing primetime dramas, producing national reality shows, managing voice dubbing pipelines, and building production teams across the country. Real-world expertise that no classroom can replicate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal" style="justify-content:center">Get In Touch</div>
+    <h2 class="contact-title reveal">Let's make<br>something <em>great</em></h2>
+    <p class="contact-sub reveal">I'm open to directing projects, short video production, script collaboration, TV presenting, and international co-productions. Let's bring a story to life together.</p>
+
+    <div class="contact-links reveal">
+      <a href="mailto:haymanot.gize@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉</div>
+        haymanot.gize@gmail.com
+      </a>
+      <a href="tel:+251913129657" class="contact-link">
+        <div class="contact-link-icon">✆</div>
+        +251 913 129 657
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-link-icon">⌖</div>
+        Kolfe Keranio, Addis Ababa, Ethiopia
+      </a>
+    </div>
+
+    <a href="mailto:haymanot.gize@gmail.com" class="btn-primary reveal" style="display:inline-block; margin-top:1rem">Send a Message</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Haymanot Gize Tsegaw</div>
+  <p>Filmmaker · Director · Producer · Ethiopia</p>
+  <p>© 2025 All rights reserved</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Film strip generator
+  const strip = document.getElementById('filmStrip');
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('div');
+    f.className = 'film-frame';
+    strip.appendChild(f);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const timelineItems = document.querySelectorAll('.timeline-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  [...reveals, ...timelineItems].forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
